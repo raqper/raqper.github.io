@@ -5,7 +5,7 @@ import { seller, TERMS_PATH } from "@/app/data/workshop-data";
 // Keep it in sync with what the site and the workshop actually collect.
 // This site sets no cookies and runs no analytics: if that changes, update section 6.
 
-const UPDATED = "27 November 2026";
+const UPDATED = "11 December 2026";
 const email = <a href={`mailto:${seller.email}`}>{seller.email}</a>;
 
 const sections: LegalSection[] = [
@@ -42,6 +42,11 @@ const sections: LegalSection[] = [
           your consent, and remove it if you ask. Legal basis: consent.
         </p>
         <p>
+          <strong>When you suggest workshop dates.</strong> If the dates on sale don't suit you, you can fill in a short
+          Google Form with your name, email, country and the dates and format that would work. I use it to plan future dates
+          and to email you once when new dates open. Legal basis: your consent, which you can withdraw at any time.
+        </p>
+        <p>
           <strong>When you message me</strong> by email or LinkedIn, I use what you send to reply. Legal basis: my
           legitimate interest in answering you.
         </p>
@@ -59,7 +64,8 @@ const sections: LegalSection[] = [
             <strong>Stripe</strong>: payments and receipts.
           </li>
           <li>
-            <strong>Google</strong>: email, Google Meet, recordings (Google Workspace), and the fonts on this website (Google
+            <strong>Google</strong>: email, Google Meet, recordings (Google Workspace), the dates form (Google Forms and
+            Sheets), and the fonts on this website (Google
             Fonts, which receives your IP address when the page loads).
           </li>
           <li>
@@ -85,6 +91,7 @@ const sections: LegalSection[] = [
         <li>Recordings: only while attendees of those dates need them to catch up, then deleted (attendees get the date by email).</li>
         <li>Booking details and emails: up to 2 years after the workshop, unless you ask me to delete them sooner.</li>
         <li>Published certificates and testimonials: until you withdraw your consent.</li>
+        <li>Date suggestions from the form: until I've emailed you about the new dates, and never more than 1 year.</li>
       </ul>
     ),
   },

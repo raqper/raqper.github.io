@@ -16,6 +16,7 @@ import {
 } from "@/app/data/workshop-data";
 import { useCopy } from "@/app/hooks/use-copy";
 import { PRETTY } from "./section-heading";
+import { DatesSurveyLink } from "./promo-blocks";
 
 const OPEN_EVENT = "workshop:register";
 
@@ -157,6 +158,7 @@ export function RegisterSheet() {
               <p className="text-[#a89cc8]" style={{ ...SANS, fontSize: "12px" }}>
                 {workshop.timezone} · {workshop.format}
               </p>
+              <DatesSurveyLink className="self-start" />
             </div>
             <div className="sm:max-w-[210px] sm:text-right">
               <p className="text-[#a89cc8]" style={{ ...SANS, fontSize: "12px" }}>
@@ -187,7 +189,7 @@ export function RegisterSheet() {
                     {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
                   </button>
                   <p className="text-[#a89cc8]" style={{ ...SANS, fontSize: "11.5px", lineHeight: 1.4 }} aria-live="polite">
-                    {copied ? "Copied" : `Already applied at checkout${openCohorts.length > 1 ? " · valid on both dates" : ""} · until ${active.endsLabel}`}
+                    {copied ? "Copied" : `Already applied at checkout${openCohorts.length > 1 ? " · valid on every date" : ""} · until ${active.endsLabel}`}
                   </p>
                 </div>
               )}

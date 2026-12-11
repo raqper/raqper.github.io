@@ -9,12 +9,12 @@ import {
   workshop,
 } from "@/app/data/workshop-data";
 
-// Terms for the December 2026 and January 2027 dates. Written to EU/Portuguese consumer rules
+// Terms for the open workshop dates (January 2027; December 2026 was cancelled). Written to EU/Portuguese consumer rules
 // (Directive 2011/83/EU and Decreto-Lei 24/2014 on distance contracts,
 // Lei 144/2015 on consumer dispute resolution, DL 156/2005 on the complaints book).
 // Change the date in UPDATED whenever the wording changes.
 
-const UPDATED = "27 November 2026";
+const UPDATED = "11 December 2026";
 const price = formatPrice(workshop.price) ?? "the advertised price";
 const email = <a href={`mailto:${seller.email}`}>{seller.email}</a>;
 

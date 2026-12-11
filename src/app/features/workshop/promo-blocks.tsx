@@ -1,6 +1,6 @@
 // Black Friday / new dates promo pieces, shared by the /workshop hero and the /career highlight.
 // Each hides itself when its condition ends (offer after 31 Dec, a date once it starts).
-import { CalendarDays, Check, Copy } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, Copy } from "lucide-react";
 import { formatPrice, getActivePromo, getOpenCohorts, getPromoPrice, workshop } from "@/app/data/workshop-data";
 import { useCopy } from "@/app/hooks/use-copy";
 
@@ -9,17 +9,18 @@ const FOCUS =
 
 /**
  * Campaign ticker: a full-width band that scrolls slowly, like a market ticker.
- * Hides each part when its condition ends (offer after 31 Dec, "New dates" once January starts).
+ * Hides each part when its condition ends (offer after 31 Dec, "Next dates" once the last open date starts).
  * The offer details live in <PriceOffer />.
  */
 export function PromoTicker({ className = "" }: { className?: string }) {
   const active = getActivePromo();
-  const newDates = getOpenCohorts().find((c) => c.isNew) ?? null;
-  if (!active && !newDates) return null;
+  // The earliest open date (cohorts are listed newest first).
+  const nextDates = [...getOpenCohorts()].sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0] ?? null;
+  if (!active && !nextDates) return null;
 
   const spoken = [
     active ? `${active.name}: ${active.percentOff}% off until ${active.endsLabel}.` : "",
-    newDates ? `New dates: ${newDates.shortDates}.` : "",
+    nextDates ? `Next dates: ${nextDates.shortDates}.` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -53,15 +54,15 @@ export function PromoTicker({ className = "" }: { className?: string }) {
           <Sparkle />
         </>
       )}
-      {newDates && (
+      {nextDates && (
         <>
           {/* Plain text, not a chip: only the offer gets the yellow chip. */}
           <span className="inline-flex items-center gap-2">
-            New dates
+            Next dates
             <span aria-hidden className="text-[#d4a848]">
               ✶
             </span>
-            {`${newDates.shortDates} ${newDates.startsAt.slice(0, 4)}`}
+            {`${nextDates.shortDates} ${nextDates.startsAt.slice(0, 4)}`}
           </span>
           <Sparkle />
         </>
@@ -141,28 +142,49 @@ export function DateTiles() {
   const open = getOpenCohorts();
   if (!open.length) return null;
   return (
-    <ul aria-label="Dates" className="flex flex-col gap-2" style={{ fontFamily: "var(--font-sans)" }}>
-      {open.map((c) => (
-        <li
-          key={c.id}
-          className="flex flex-1 items-center gap-3 rounded-xl border border-[#9b82e0]/40 bg-[#9b82e0]/10 px-3 py-2"
-        >
-          <CalendarDays className="h-5 w-5 shrink-0 text-[#c9b8ff]" aria-hidden />
-          <span className="flex flex-col">
-            <span className="flex items-center gap-2 whitespace-nowrap text-white" style={{ fontSize: "14px", lineHeight: "20px", fontWeight: 600 }}>
-              {c.shortDates}
-              {c.isNew && (
-                <span className="rounded-full bg-[#c9b8ff] px-2 text-[#0c0024]" style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600 }}>
-                  New
-                </span>
-              )}
+    <div className="flex flex-col gap-2">
+      <ul aria-label="Dates" className="flex flex-1 flex-col gap-2" style={{ fontFamily: "var(--font-sans)" }}>
+        {open.map((c) => (
+          <li
+            key={c.id}
+            className="flex flex-1 items-center gap-3 rounded-xl border border-[#9b82e0]/40 bg-[#9b82e0]/10 px-3 py-2"
+          >
+            <CalendarDays className="h-5 w-5 shrink-0 text-[#c9b8ff]" aria-hidden />
+            <span className="flex flex-col">
+              <span className="flex items-center gap-2 whitespace-nowrap text-white" style={{ fontSize: "14px", lineHeight: "20px", fontWeight: 600 }}>
+                {c.shortDates}
+                {c.isNew && (
+                  <span className="rounded-full bg-[#c9b8ff] px-2 text-[#0c0024]" style={{ fontSize: "12px", lineHeight: "16px", fontWeight: 600 }}>
+                    New
+                  </span>
+                )}
+              </span>
+              <span className="whitespace-nowrap text-[#a89cc8]" style={{ fontSize: "12px", lineHeight: "16px" }}>
+                {c.schedule.map((s) => s.day.split(" ")[0]).join(", ")} · GMT
+              </span>
             </span>
-            <span className="whitespace-nowrap text-[#a89cc8]" style={{ fontSize: "12px", lineHeight: "16px" }}>
-              {c.schedule.map((s) => s.day.split(" ")[0]).join(", ")} · GMT
-            </span>
-          </span>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+      <DatesSurveyLink />
+    </div>
+  );
+}
+
+/** "These dates don't work?" link to the Google Form. Hidden until `workshop.datesSurveyUrl` is set. */
+export function DatesSurveyLink({ className = "" }: { className?: string }) {
+  if (!workshop.datesSurveyUrl) return null;
+  return (
+    <a
+      href={workshop.datesSurveyUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-1 rounded-sm text-[#a89cc8] underline decoration-[#a89cc8]/40 underline-offset-[3px] transition-colors hover:text-white hover:decoration-white/60 ${FOCUS} ${className}`}
+      style={{ fontFamily: "var(--font-sans)", fontSize: "12px", lineHeight: "16px" }}
+    >
+      Dates don't work? Tell me what suits you
+      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
   );
 }

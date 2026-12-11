@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // workshop-data.ts
-// Single source of truth for the /workshop page (December 2026 and January 2027 dates).
+// Single source of truth for the /workshop page (January 2027 dates; December 2026 was cancelled on 11 Dec).
 // Course content mirrors "Course Plan v5 | December edition" in Notion, but the
 // public agenda is kept deliberately high level.
 //
@@ -12,7 +12,7 @@
 //
 // Stripe Payment Link settings to keep in sync with this page (plink_1UcrrzEOBeFxHGnF…):
 //   - Required dropdown "Your dates" (key `dates`), one option per open cohort
-//     (values jan2027 / dec2026). Remove a cohort's option once it starts or fills up.
+//     (now only jan2027; dec2026 was removed on 11 Dec 2026). Remove a cohort's option once it starts or fills up.
 //   - Required dropdown "Country of residence (EU only)" with EU_COUNTRIES
 //   - Quantity 1, limit 40 completed checkouts shared by all dates (raise it by hand after a refund)
 //   - Promotion codes allowed. BLACKFRIDAY = 20% off, ends 31 Dec 2026 23:59 (see `promo`).
@@ -114,6 +114,8 @@ export const workshop = {
   vatNote: "No VAT is charged: I'm exempt under article 53 of the Portuguese VAT Code (CIVA).",
   /** Stripe Payment Link, shared by every date. null shows "Registration opens soon". */
   registrationUrl: "https://book.stripe.com/eVq00jffK5MLgHkgnpgIo01" as string | null,
+  /** Google Form where people who can't make the open dates suggest others. null hides every link to it. */
+  datesSurveyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe4FYR_je0HPNHMv6-wUGlkqAIDQxV1Y5cje0s16iDWieuu7g/viewform" as string | null,
   refundPolicy:
     "Full refund if you cancel up to 3 days before your first session, or within 14 days of booking if that's later. After that, you can pass your seat to someone else.",
   /** Set to true when Stripe stops selling (40 checkouts): the sheet then offers the waitlist. */
@@ -140,7 +142,7 @@ export type Cohort = {
   isNew?: boolean;
 };
 
-/** Every date on sale, in the order the register sheet shows them (newest first). */
+/** Every date on sale, in the order the register sheet shows them (newest first). December 2026 was cancelled on 11 Dec. */
 export const cohorts: Cohort[] = [
   {
     id: "jan2027",
@@ -154,20 +156,6 @@ export const cohorts: Cohort[] = [
     startsAt: "2027-01-29T18:00:00Z",
     refundUntil: "Tue 26 Jan, 18:00 Lisbon time",
     prepOpens: "Fri 22 Jan",
-    isNew: true,
-  },
-  {
-    id: "dec2026",
-    dates: "11–13 December 2026",
-    shortDates: "11–13 Dec",
-    schedule: [
-      { day: "Fri 11 Dec", time: "18:00–21:00" },
-      { day: "Sat 12 Dec", time: "09:00–12:30" },
-      { day: "Sun 13 Dec", time: "09:00–12:30" },
-    ],
-    startsAt: "2026-12-11T18:00:00Z",
-    refundUntil: "Tue 8 Dec, 18:00 Lisbon time",
-    prepOpens: "Fri 4 Dec",
   },
 ];
 
@@ -176,7 +164,7 @@ export function getOpenCohorts(now: Date = new Date()): Cohort[] {
   return cohorts.filter((c) => now < new Date(c.startsAt));
 }
 
-/** Open dates in calendar order, joined for chips and facts, e.g. "11–13 Dec · 29–31 Jan". */
+/** Open dates in calendar order, joined for chips and facts, e.g. "29–31 Jan · 26–28 Mar". */
 export function getDatesLabel(format: "short" | "long" = "short", now: Date = new Date()): string {
   const open = [...getOpenCohorts(now)].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   const list = open.length ? open : cohorts.slice(0, 1);
@@ -423,7 +411,7 @@ export const faq = [
           q: "Is there a discount?",
           a: `Until ${promo.endsLabel}, the code ${promo.code} takes ${promo.percentOff}% off: ${formatPrice(workshop.price)} becomes ${formatPrice(
             getPromoPrice(),
-          )}. It works on both dates, and it's already applied when you book from this page. If you open the checkout another way, type it in the promotion code field.`,
+          )}. It works on any date, and it's already applied when you book from this page. If you open the checkout another way, type it in the promotion code field.`,
         },
       ]
     : []),
