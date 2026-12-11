@@ -35,6 +35,8 @@
 
 // Testimonial avatars (192px, from each person's LinkedIn, used with their consent).
 import melissaPhoto from "@/assets/workshop/testimonial-melissa.jpg";
+import brunoPhoto from "@/assets/workshop/testimonial-bruno.jpg";
+import tetianaPhoto from "@/assets/workshop/testimonial-tetiana.jpg";
 
 export const WORKSHOP_PATH = "/workshop";
 
@@ -463,5 +465,23 @@ export const testimonials: Testimonial[] = [
     role: "User Experience Designer @ IBM",
     photo: melissaPhoto,
     linkedin: "https://www.linkedin.com/in/melissa-c-fernandes/",
+  },
+  {
+    highlight: "Easily the best DS course I've taken.",
+    quote:
+      "I've done a few design system courses before, so I thought I knew exactly what I was signing up for. Then in the very first class Raquel asked what we were actually struggling with, and reshaped the course around it. That had never happened to me before. Great vibe, zero pressure, and easily the best DS course I've taken. 10/10.",
+    name: "Bruno Ferreira",
+    role: "Senior Product Designer @ Tangity, part of NTT DATA",
+    photo: brunoPhoto,
+    linkedin: "https://www.linkedin.com/in/bmoferreira/",
+  },
+  {
+    highlight: "You genuinely feel that there are no stupid questions.",
+    quote:
+      "A fantastic workshop with Raquel! What I loved most was how open and welcoming she was to every question. You genuinely feel that there are no stupid questions, and that’s not just a nice phrase, it’s actually true. Everything was explained step by step, with practical examples, from the basics to more advanced concepts. And before you know it, voilà, you have a whole AI-assisted design system! Plus, Raquel shared plenty of useful prompts and checklists to help us continue working independently. Engaging, practical, and fun. Highly recommend :)",
+    name: "Tetiana Liuta",
+    role: "Co-Founder, Product & Design Lead @ Visit Kyiv",
+    photo: tetianaPhoto,
+    linkedin: "https://www.linkedin.com/in/tetiana-liuta-90ba5b165/",
   },
 ];

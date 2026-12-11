@@ -100,7 +100,15 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   );
 }
 
-/** Up to four consented quotes. Four aligned columns on large screens, a swipeable row below. */
+/** Full class strings so Tailwind keeps them: one desktop column per card, up to four. */
+const LG_COLS: Record<number, string> = {
+  1: "lg:grid-cols-1",
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+};
+
+/** Up to four consented quotes. One aligned column per card on large screens, a swipeable row below. */
 export function TestimonialsSection() {
   const items = testimonials.slice(0, 4);
   if (items.length === 0) return null;
@@ -114,7 +122,7 @@ export function TestimonialsSection() {
       <SectionHeading id="testimonials-title" eyebrow="Past students" title="What people say after learning with me" star="violetStar" />
       <ul
         aria-label="Testimonials"
-        className="-mx-5 mt-8 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto px-5 pb-2 md:mt-10 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={`-mx-5 mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-2 md:mt-10 lg:mx-0 lg:grid ${LG_COLS[items.length]} lg:overflow-visible lg:px-0 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       >
         {items.map((item, i) => (
           <li key={`${item.name}-${i}`} className="w-[85%] max-w-[340px] shrink-0 snap-start sm:w-[320px] lg:w-auto lg:max-w-none">
